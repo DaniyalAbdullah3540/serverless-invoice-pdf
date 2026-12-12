@@ -169,7 +169,7 @@ serverless-invoice-project/
     plan.md                  — this file
     design.md                — UI + PDF design
     architecture.md          — system design, data, WAF, security
-    azure-setup.md           — numbered Azure setup steps
+    azure-final-guide.md           — Azure cloud final guide
     api-and-data.md          — endpoints, schemas, errors
     testing-defence.md       — test checklist, demo script, viva Q&A
   frontend/                  — React + Vite + Tailwind (to be built)

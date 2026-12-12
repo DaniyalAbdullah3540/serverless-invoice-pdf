@@ -167,12 +167,12 @@ Columns: `status`, `createdAt`, `processingStartedAt`, `finishedAt`,
   one Static Web App, one Application Insights instance — all in
   `rg-serverless-invoice`, region **Central India / UAE North**
   (pick the nearest region with Functions + Static Web Apps; record
-  the choice in `azure-setup.md` — do not leave it undecided at deploy).
+  the choice in `azure-final-guide.md` — do not leave it undecided at deploy).
 - **Local dev:** Azurite (local Storage emulator) + `func start` +
   `npm run dev`; no Azure spend while coding.
 - **CI/CD:** two GitHub Actions workflows — `deploy-frontend.yml`
   (Static Web Apps) and `deploy-functions.yml` (Python Function App).
-  Push to `main` = deploy. See `azure-setup.md` §5.
+  Push to `main` = deploy. See `azure-final-guide.md` Step 7.
 
 ## 10. Naming conventions
 

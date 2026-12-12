@@ -16,7 +16,7 @@ tracks the whole flow for the defence demo.
 | `docs/plan.md` | Scope, decisions, phases, timeline, cost, risks, deliverables |
 | `docs/design.md` | UI + PDF design, fields, validation, states |
 | `docs/architecture.md` | System diagram, data flow, WAF pillars, security, scaling |
-| `docs/azure-setup.md` | Numbered Azure setup steps (do this first) |
+| `docs/azure-final-guide.md` | Azure cloud final guide for the team member (do this first) |
 | `docs/api-and-data.md` | Endpoints, request/response examples, schemas, errors |
 | `docs/testing-defence.md` | Test checklist, 5-minute demo script, viva Q&A |
 | `docs/prototype-notes.md` | What the approved HTML prototype does, section by section |
@@ -38,7 +38,7 @@ tracks the whole flow for the defence demo.
 Code written (2026-12-12): React + Vite + Tailwind frontend in
 `frontend/`, Python Azure Functions in `functions/`, GitHub Actions
 workflows in `.github/workflows/`. The Azure resources themselves still
-need Phase 0 in `docs/azure-setup.md` — Resource Group, $80 budget +
+need Phase 0 in `docs/azure-final-guide.md` — Resource Group, $80 budget +
 alerts, IAM, Storage, Function App, Static Web App — before the real
 serverless flow can run end to end.
 
