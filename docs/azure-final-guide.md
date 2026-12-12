@@ -1,50 +1,50 @@
-# Azure Cloud — Final Guide (Team Member ke liye)
+# Azure Cloud — Final Guide (For the Team Member)
 
-> **Ye final guide hai.** Purani `azure-setup.md` file delete kar di gayi hai,
-> ab sirf isi file ko follow karna hai. Har step order se karo, beech mein
-> koi step skip mat karo. Jahan checkbox `☐` hai, kaam ho jaye to tick kar do.
+> **This is the final guide.** The old `azure-setup.md` file is deleted.
+> Follow only this file. Do every step in order. Do not skip any step.
+> When a step is done, tick its checkbox `☐`.
 
 **Project:** Automated Serverless Invoice & PDF Generation
 **Repo:** https://github.com/DaniyalAbdullah3540/serverless-invoice-pdf
-**Frontend (abhi live, demo mode):** https://serverless-invoice-pdf.vercel.app
+**Frontend (live now, demo mode):** https://serverless-invoice-pdf.vercel.app
 
 ---
 
-## 0. Tumhara kaam kya hai?
+## 0. What is your work?
 
-Pehle ye samajh lo ke kya ho chuka hai aur tumhe kya karna hai:
+First understand what is already done and what you have to do:
 
-| Cheez | Halat |
-|-------|-------|
-| Frontend code (React) | ✅ Ban chuka hai, Vercel par live hai (demo mode) |
-| Backend code (Python Azure Functions) | ✅ Repo ke `functions/` folder mein ready hai |
-| **Azure cloud setup** | ❌ **Ye tumhara kaam hai** — is guide se complete hoga |
-| Frontend ko backend se jorna | ❌ Azure banne ke baad, Step 10 mein hai |
+| Thing | Status |
+|-------|--------|
+| Frontend code (React) | ✅ Done, live on Vercel (demo mode) |
+| Backend code (Python Azure Functions) | ✅ Ready in the repo `functions/` folder |
+| **Azure cloud setup** | ❌ **This is your work** — this guide will complete it |
+| Connect frontend to backend | ❌ After Azure is ready, in Step 10 |
 
-Matlab tumhe **code nahi likhna**. Tumhe sirf Azure par resources banane
-hain, backend deploy karna hai, frontend connect karna hai, aur test kar
-ke Daniyal ko report bhejni hai (Step 13).
+You do **not** have to write any code. You only have to create the Azure
+resources, deploy the backend, connect the frontend, test it, and send a
+report to Daniyal (Step 13).
 
-### 3 golden rules — ye kabhi mat torna
+### 3 golden rules — never break these
 
-1. **Password share nahi karna.** Group members ko Step 3 mein IAM se
-   access do, apna Azure login kisi ko mat do.
-2. **Secret cheezein GitHub ya chat mein mat daalna.** Connection string,
-   publish profile, deployment token — ye sirf GitHub Secrets ya Azure
-   settings mein jayengi, code mein kabhi nahi.
-3. **Budget pehle, baaki sab baad mein.** Step 2 wala $80 budget lagaye
-   baghair koi resource mat banao, warna $100 credit khatam ho sakta hai.
+1. **Do not share your password.** Give group members access with IAM in
+   Step 3. Never give your Azure login to anyone.
+2. **Do not put secrets in GitHub code or in chat.** Connection string,
+   publish profile, deployment token — these go only in GitHub Secrets or
+   Azure settings, never in code.
+3. **Budget first, everything else later.** Do not create any resource
+   before the $80 budget in Step 2, or the $100 credit can finish.
 
-### Naam bilkul yehi rakhna hai
+### Use these exact names
 
-Naam change karoge to code aur workflow toot jayega. Sirf storage account
-ke aakhir mein 4 number apne lagane hain (Step 4 mein samjhaya hai).
+If you change a name, the code and workflow will break. Only the storage
+account needs 4 numbers at the end (explained in Step 4).
 
-| Cheez | Naam |
+| Thing | Name |
 |-------|------|
 | Resource Group | `rg-serverless-invoice` |
-| Region | `Central India` (na mile to `UAE North`) — **jo choose karo, sab resources mein wahi region** |
-| Storage Account | `stinvoice` + 4 number, masalan `stinvoice4821` |
+| Region | `Central India` (if not available, `UAE North`) — **use the same region for all resources** |
+| Storage Account | `stinvoice` + 4 numbers, for example `stinvoice4821` |
 | Queue | `invoice-requests` |
 | Blob Container | `invoices` (Private) |
 | Table | `InvoiceJobs` |
@@ -54,173 +54,178 @@ ke aakhir mein 4 number apne lagane hain (Step 4 mein samjhaya hai).
 
 ---
 
-## Step 1 — Resource Group banao
+## Step 1 — Create the Resource Group
 
-Resource Group ek dabba hai, project ki saari Azure cheezein is ke andar
-rahengi. Is se cost track karna aur aakhir mein delete karna asaan hota hai.
+A Resource Group is like a box. All Azure things of this project will
+stay inside it. This makes cost tracking and final deletion easy.
 
-1. https://portal.azure.com par login karo (jis account par **$100 Azure
-   for Students** credit hai, wahi account use karna hai).
-2. Upar search bar mein **Resource groups** likho, kholo.
-3. **Create** par click karo.
-4. Subscription: apni Azure for Students wali select karo.
+1. Log in at https://portal.azure.com (use the account that has the
+   **$100 Azure for Students** credit).
+2. In the top search bar, type **Resource groups** and open it.
+3. Click **Create**.
+4. Subscription: select your Azure for Students subscription.
 5. Resource group name: `rg-serverless-invoice`
 6. Region: `Central India`
-7. **Review + create** → **Create**.
+7. Click **Review + create** → **Create**.
 
-☐ Resource Group ban gaya.
+☐ Resource Group is created.
 
 ---
 
-## Step 2 — $80 Budget aur alerts lagao (lazmi hai)
+## Step 2 — Set the $80 budget and alerts (must do)
 
-Guidelines ki requirement hai. Is ke baghair aage mat barho.
+This is a requirement in the guidelines. Do not go forward without it.
 
-1. Portal search mein **Cost Management** kholo.
-2. Left side **Budgets** → **Add**.
-3. Scope: apni subscription (ya Resource Group `rg-serverless-invoice`).
+1. In the portal search, open **Cost Management**.
+2. On the left side, click **Budgets** → **Add**.
+3. Scope: your subscription (or the Resource Group `rg-serverless-invoice`).
 4. Name: `invoice-project-budget`
 5. Amount: **80** (USD).
-6. Alert conditions mein 3 alerts banao: **50%**, **75%**, **90%**.
-7. Har alert par **saare group members ki emails** daalo.
-8. **Create** kar do.
+6. In alert conditions, make 3 alerts: **50%**, **75%**, **90%**.
+7. In every alert, add the **emails of all group members**.
+8. Click **Create**.
 
-☐ Budget ban gaya, sab members ko email aa gayi.
-☐ Budget wali screen ka screenshot le lo (defence mein lagega).
-
----
-
-## Step 3 — Group members ko access do
-
-1. **Resource groups** → `rg-serverless-invoice` kholo.
-2. Left side **Access control (IAM)** → **Add** → **Add role assignment**.
-3. Role: **Contributor** select karo → **Next**.
-4. **Select members** mein Daniyal aur baaki group members ki emails
-   add karo → **Review + assign**.
-
-☐ Har member ko `rg-serverless-invoice` apne Azure portal mein nazar
-aa raha hai. (Na aaye to email ki spelling check karo.)
+☐ Budget is created, all members got the email.
+☐ Take a screenshot of the budget screen (needed in the defence).
 
 ---
 
-## Step 4 — Storage Account banao (Queue + Blob + Table)
+## Step 3 — Give access to group members
 
-Backend ka saara data yahin rahega: queue mein requests, blob mein PDF
-files, table mein har invoice ki status.
+1. Open **Resource groups** → `rg-serverless-invoice`.
+2. On the left side, click **Access control (IAM)** → **Add** →
+   **Add role assignment**.
+3. Select role **Contributor** → **Next**.
+4. In **Select members**, add the emails of Daniyal and the other group
+   members → **Review + assign**.
+
+☐ Every member can see `rg-serverless-invoice` in their Azure portal.
+(If not, check the spelling of the email.)
+
+---
+
+## Step 4 — Create the Storage Account (Queue + Blob + Table)
+
+All backend data will stay here: requests in the queue, PDF files in
+blob, and the status of every invoice in the table.
 
 1. Portal search: **Storage accounts** → **Create**.
 2. Resource Group: `rg-serverless-invoice`
-3. Storage account name: `stinvoice` ke aage koi 4 number lagao,
-   masalan `stinvoice4821`. Naam sirf chhote letters aur number mein
-   hoga, aur poori duniya mein unique hona chahiye — agar "name taken"
-   aaye to number badal do.
-4. Region: wahi jo Step 1 mein choose ki thi.
-5. Performance: **Standard**, Redundancy: **Locally-redundant storage (LRS)**.
-6. **Review + create** → **Create**. Banne mein 1–2 minute lagenge.
+3. Storage account name: write `stinvoice` and add any 4 numbers, for
+   example `stinvoice4821`. The name can have only small letters and
+   numbers, and it must be unique in the whole world. If you see
+   "name taken", change the numbers.
+4. Region: the same region you selected in Step 1.
+5. Performance: **Standard**, Redundancy:
+   **Locally-redundant storage (LRS)**.
+6. Click **Review + create** → **Create**. It will take 1–2 minutes.
 
-Ab is storage account ke andar 3 cheezein banao. Storage account kholo:
+Now create 3 things inside this storage account. Open the storage account:
 
-7. Left side **Queues** → **+ Queue** → naam: `invoice-requests` → OK.
-8. Left side **Containers** → **+ Container** → naam: `invoices`,
+7. Left side **Queues** → **+ Queue** → name: `invoice-requests` → OK.
+8. Left side **Containers** → **+ Container** → name: `invoices`,
    Public access level: **Private (no anonymous access)** → Create.
-   ⚠️ Private hi rakhna hai, public karoge to security marks katega.
-9. Left side **Tables** → **+ Table** → naam: `InvoiceJobs` → OK.
+   ⚠️ Keep it Private. If you make it public, you will lose security marks.
+9. Left side **Tables** → **+ Table** → name: `InvoiceJobs` → OK.
 
-☐ Storage account ban gaya, naam note kar lo: `stinvoice________`
-☐ Queue, Container (Private), Table — teeno ban gaye.
+☐ Storage account is created. Note the name: `stinvoice________`
+☐ Queue, Container (Private), and Table — all 3 are created.
 
 ---
 
-## Step 5 — Function App banao (backend yahan chalega)
+## Step 5 — Create the Function App (backend will run here)
 
 1. Portal search: **Function App** → **Create**.
-2. Hosting plan: **Consumption** select karo (yehi sasta/serverless hai,
-   App Service plan wala mat lena).
+2. Hosting plan: select **Consumption** (this is the cheap/serverless
+   plan. Do not take the App Service plan).
 3. Resource Group: `rg-serverless-invoice`
 4. Function App name: `func-invoice-pdf`
-   (agar naam taken aaye to `func-invoice-pdf-` ke aage 4 number lagao
-   aur **Daniyal ko foran batao**, kyunke phir kuch jagah naam update
-   karna parega.)
+   (If the name is taken, add 4 numbers after `func-invoice-pdf-` and
+   **tell Daniyal at once**, because the name will need updating in a
+   few places.)
 5. Runtime stack: **Python**, Version: **3.11**
-6. Region: wahi purani wali.
+6. Region: the same region as before.
 7. Operating System: **Linux**.
-8. Storage account: Step 4 wala select karo.
-9. **Monitoring** tab mein **Application Insights: Enable** karo,
-   naam `appi-invoice-pdf` rakho. (Ye defence demo ke logs ke liye hai.)
-10. **Review + create** → **Create**.
+8. Storage account: select the one from Step 4.
+9. In the **Monitoring** tab, **Enable Application Insights** and name
+   it `appi-invoice-pdf`. (This is for the defence demo logs.)
+10. Click **Review + create** → **Create**.
 
-☐ Function App ban gaya. Us ka URL ye hoga:
+☐ Function App is created. Its URL will be:
 `https://func-invoice-pdf.azurewebsites.net`
 
 ---
 
-## Step 6 — Function App ki settings check karo
+## Step 6 — Check the Function App settings
 
-1. Function App kholo → left side **Settings** → **Environment variables**
-   (kuch portals par isay **Configuration** kehte hain).
-2. Ye settings honi chahiye. Jo na ho, **Add** kar ke daal do, phir
-   upar **Apply / Save** lazmi dabana hai:
+1. Open the Function App → left side **Settings** →
+   **Environment variables** (in some portals it is called
+   **Configuration**).
+2. These settings must be there. If any setting is missing, click
+   **Add** and add it. Then click **Apply / Save** at the top:
 
-| Setting ka naam | Value |
-|-----------------|-------|
-| `AzureWebJobsStorage` | Pehle se honi chahiye (storage ki connection string). **Isay kisi ko bhejna nahi, Git mein nahi daalna.** |
+| Setting name | Value |
+|--------------|-------|
+| `AzureWebJobsStorage` | It should already be there (the storage connection string). **Do not send it to anyone. Do not put it in Git.** |
 | `FUNCTIONS_WORKER_RUNTIME` | `python` |
 | `INVOICE_QUEUE` | `invoice-requests` |
 | `INVOICE_CONTAINER` | `invoices` |
 | `INVOICE_TABLE` | `InvoiceJobs` |
 | `SAS_EXPIRY_MINUTES` | `15` |
 
-☐ Saari settings save ho gayi hain.
+☐ All settings are saved.
 
 ---
 
-## Step 7 — Backend deploy karo (GitHub Actions se)
+## Step 7 — Deploy the backend (with GitHub Actions)
 
-CI/CD ke marks isi ke hain, is liye yehi tareeqa use karna hai.
-Workflow files GitHub mein haath se add karni hongi (Muse inhein push
-nahi kar sakta, GitHub ki permission nahi hai).
+The CI/CD marks are for this, so use this method. The workflow files
+have to be added in GitHub by hand.
 
-### 7a. Workflow file banao
+### 7a. Create the workflow file
 
-1. Repo kholo: https://github.com/DaniyalAbdullah3540/serverless-invoice-pdf
-2. **Add file** → **Create new file**.
-3. File name mein bilkul ye likho: `.github/workflows/deploy-functions.yml`
-   (slash likhte hi folders khud ban jayenge.)
-4. Neeche **Appendix A** wala poora YAML copy kar ke paste kar do.
-5. **Commit changes** kar do.
+1. Open the repo: https://github.com/DaniyalAbdullah3540/serverless-invoice-pdf
+2. Click **Add file** → **Create new file**.
+3. In the file name box, write exactly:
+   `.github/workflows/deploy-functions.yml`
+   (When you type the slashes, the folders will be created automatically.)
+4. Copy the full YAML from **Appendix A** below and paste it.
+5. Click **Commit changes**.
 
-### 7b. Secret daalo
+### 7b. Add the secret
 
-1. Azure Portal → Function App → upar **Get publish profile** → file
-   download hogi. Is file ko kholo, andar ka saara text copy karo.
-   ⚠️ Ye secret hai — chat mein mat bhejna, sirf agle step mein daalna hai.
+1. Azure Portal → Function App → at the top, **Get publish profile**.
+   A file will download. Open the file and copy all the text inside it.
+   ⚠️ This is a secret. Do not send it in chat. Only paste it in the
+   next step.
 2. GitHub repo → **Settings** → **Secrets and variables** → **Actions**
    → **New repository secret**.
 3. Name: `AZURE_FUNCTIONAPP_PUBLISH_PROFILE`
-4. Secret mein wo copy kiya hua text paste karo → **Add secret**.
+4. Paste the copied text in the Secret box → **Add secret**.
 
-### 7c. Deploy chalao
+### 7c. Run the deploy
 
 1. GitHub repo → **Actions** tab → **Deploy functions to Azure Functions**
    → **Run workflow** → **Run workflow**.
-2. 2–4 minute wait karo. Green tick ✅ aa jaye to deploy ho gaya.
-3. Red cross ❌ aaye to error khol kar parho, phir neeche wali
-   "Aam ghaltiyan" table dekho. Phir bhi na ho to error ka screenshot
-   Daniyal ko bhejo (secret wala hissa chhupa kar).
+2. Wait 2–4 minutes. A green tick ✅ means the deploy is done.
+3. If you see a red cross ❌, open it and read the error. Then check the
+   "Common problems" table at the end of this guide. If it still does
+   not work, send a screenshot of the error to Daniyal (hide any secret
+   part).
 
-☐ Workflow green ho gaya, backend deploy ho gaya.
+☐ Workflow is green, backend is deployed.
 
-> **Backup tareeqa** (sirf agar Actions bar bar fail ho): VS Code mein
-> Azure Functions extension install kar ke `functions/` folder par
-> right-click → **Deploy to Function App** → `func-invoice-pdf` select
-> karo. Lekin koshish pehle Actions wali hi karni hai.
+> **Backup method** (only if Actions fails again and again): install the
+> Azure Functions extension in VS Code, right-click the `functions/`
+> folder → **Deploy to Function App** → select `func-invoice-pdf`.
+> But try the Actions method first.
 
 ---
 
-## Step 8 — Backend test karo
+## Step 8 — Test the backend
 
-Deploy ke baad ye test lazmi hai. Computer par terminal kholo aur ye
-command chalao (Windows par PowerShell, Mac/Linux par Terminal):
+This test is a must after deploy. Open a terminal on your computer and
+run this command (PowerShell on Windows, Terminal on Mac/Linux):
 
 ```bash
 curl -X POST https://func-invoice-pdf.azurewebsites.net/api/invoices ^
@@ -228,141 +233,144 @@ curl -X POST https://func-invoice-pdf.azurewebsites.net/api/invoices ^
   -d "{\"seller\":{\"name\":\"Example Store, Lahore\",\"email\":\"hello@example.com\"},\"buyer\":{\"name\":\"Ali Raza\",\"email\":\"ali@example.com\"},\"invoiceDate\":\"2026-12-12\",\"dueDate\":\"2026-12-26\",\"currency\":\"PKR\",\"items\":[{\"description\":\"Logo design\",\"qty\":1,\"rate\":15000}],\"taxPercent\":0,\"discount\":0,\"notes\":\"Test invoice\"}"
 ```
 
-(Mac/Linux par `^` ki jagah `\` lagana hai, aur andar wale `\"` ki jagah
-sirf `"` chalega.)
+(On Mac/Linux, use `\` instead of `^`, and use simple `"` instead of `\"`
+inside.)
 
-Sahi jawab aisa aayega:
+A correct answer will look like this:
 
 ```json
 {"invoiceId": "INV-20261212-0001", "status": "queued", "statusUrl": "/api/invoices/INV-20261212-0001/status"}
 ```
 
-Phir browser mein ye kholo (invoiceId apna wala lagao):
+Then open this in your browser (use your own invoiceId):
 `https://func-invoice-pdf.azurewebsites.net/api/invoices/INV-20261212-0001/status`
 
-Pehle `queued` ya `processing` aayega, kuch seconds baad `ready` aur ek
-`downloadUrl` milega. Wo link kholo — PDF download hona chahiye.
+First you will see `queued` or `processing`. After a few seconds you
+will see `ready` and a `downloadUrl`. Open that link — the PDF should
+download.
 
-☐ POST par `202` aur invoiceId mila.
-☐ Status `ready` hua aur PDF download ho gaya.
-☐ Azure Portal mein Container `invoices` ke andar PDF file nazar aayi.
-☐ Table `InvoiceJobs` mein is invoice ki status `ready` hai.
+☐ POST gave `202` and an invoiceId.
+☐ Status became `ready` and the PDF downloaded.
+☐ In Azure Portal, the PDF file is visible inside Container `invoices`.
+☐ In Table `InvoiceJobs`, this invoice status is `ready`.
 
 ---
 
-## Step 9 — CORS lagao (frontend ko backend se baat karne do)
+## Step 9 — Set CORS (let the frontend talk to the backend)
 
-Ye na lagaya to website se submit karne par browser error dega.
+If you skip this, the browser will give an error when you submit from
+the website.
 
 1. Function App → **API** → **CORS**.
-2. **Allowed origins** mein ye dono add karo, ek ek kar ke:
+2. In **Allowed origins**, add these two, one by one:
    - `https://serverless-invoice-pdf.vercel.app`
    - `http://localhost:5173`
-3. Agar list mein `*` hai to usay **delete** kar do.
-4. **Save** kar do.
+3. If `*` is in the list, **delete** it.
+4. Click **Save**.
 
-☐ CORS save ho gaya.
+☐ CORS is saved.
 
 ---
 
-## Step 10 — Frontend connect karo
+## Step 10 — Connect the frontend
 
-Ab frontend ko batao ke asal backend kahan hai. Do jagah karna hai:
+Now tell the frontend where the real backend is. Do this in two places:
 
-### 10a. Vercel wali site (jo abhi live hai)
+### 10a. The Vercel site (live now)
 
-Ye Daniyal karega (Vercel us ke account par hai) — tum bas usay
-Function App ka URL bhej do: `https://func-invoice-pdf.azurewebsites.net`
-Wo Vercel mein `VITE_API_BASE_URL` setting daal kar dobara deploy kar dega.
+Daniyal will do this (Vercel is on his account). You only send him the
+Function App URL: `https://func-invoice-pdf.azurewebsites.net`
+He will add the `VITE_API_BASE_URL` setting in Vercel and deploy again.
 
-### 10b. Azure Static Web App (defence ke liye asal frontend)
+### 10b. Azure Static Web App (the real frontend for the defence)
 
 1. Portal search: **Static Web Apps** → **Create**.
-2. Resource Group: `rg-serverless-invoice`, Name: `swa-invoice-generator`,
-   Plan: **Free**, Region: jo qareeb mile.
-3. Deployment source: **GitHub** → apna account connect karo → repo
+2. Resource Group: `rg-serverless-invoice`, Name:
+   `swa-invoice-generator`, Plan: **Free**, Region: any near region.
+3. Deployment source: **GitHub** → connect your account → repo
    `serverless-invoice-pdf`, branch `main`.
 4. Build details: App location: `frontend`, Output location: `dist`.
-5. **Review + create** → **Create**.
-6. Azure khud GitHub mein ek workflow file aur ek secret bana dega.
-   Phir GitHub repo → **Settings** → **Secrets and variables** →
+5. Click **Review + create** → **Create**.
+6. Azure will create a workflow file and a secret in GitHub by itself.
+   Then go to GitHub repo → **Settings** → **Secrets and variables** →
    **Actions** → **Variables** tab → **New repository variable**:
    Name: `VITE_API_BASE_URL`,
    Value: `https://func-invoice-pdf.azurewebsites.net`
-   (aakhir mein slash `/` nahi lagana, `/api` bhi nahi likhna.)
-7. Agar Azure ne workflow file nahi banayi, to **Appendix B** wala YAML
-   use kar ke `.github/workflows/deploy-frontend.yml` khud banao, aur
-   Static Web App ke **Manage deployment token** se token le kar GitHub
-   secret `AZURE_STATIC_WEB_APPS_API_TOKEN` mein daalo.
-8. Static Web App ka URL kholo (kuch aisa hoga:
-   `https://swa-invoice-generator.<region>.azurestaticapps.net` —
-   asal URL portal mein likha hoga), invoice submit kar ke dekho.
+   (Do not add a slash `/` at the end. Do not write `/api`.)
+7. If Azure did not create the workflow file, create
+   `.github/workflows/deploy-frontend.yml` yourself with the YAML in
+   **Appendix B**. Take the token from **Manage deployment token** in
+   the Static Web App and add it as GitHub secret
+   `AZURE_STATIC_WEB_APPS_API_TOKEN`.
+8. Open the Static Web App URL (it will look like
+   `https://swa-invoice-generator.<region>.azurestaticapps.net` — the
+   real URL is written in the portal). Submit an invoice and test it.
 
-☐ Azure wali site se invoice submit hua, Queued → Processing → Ready
-hua, PDF download ho gaya. **Yehi asal demo hai.**
-
----
-
-## Step 11 — Application Insights check karo (defence demo)
-
-1. Portal mein **Application Insights** → `appi-invoice-pdf` kholo.
-2. **Live Metrics** kholo, phir dusri tab mein website se ek invoice
-   submit karo.
-3. Live Metrics mein request aur function execution nazar aana chahiye.
-4. **Logs / Traces** mein `InvoiceSubmitted` aur `PdfGenerated` search
-   kar ke dekho, dono milne chahiye.
-
-☐ Live Metrics mein activity nazar aayi.
-☐ Screenshot le liya (defence mein dikhana hai).
+☐ Invoice submitted from the Azure site, Queued → Processing → Ready
+happened, and the PDF downloaded. **This is the real demo.**
 
 ---
 
-## Step 12 — Cost check karo
+## Step 11 — Check Application Insights (defence demo)
 
-1. **Cost Management** → **Cost analysis** kholo.
-2. Ab tak ka kharcha dekho — $1 se kam hona chahiye.
-3. Screenshot le lo.
+1. In the portal, open **Application Insights** → `appi-invoice-pdf`.
+2. Open **Live Metrics**. Then, in another tab, submit an invoice from
+   the website.
+3. You should see the request and function execution in Live Metrics.
+4. In **Logs / Traces**, search `InvoiceSubmitted` and `PdfGenerated`.
+   You should find both.
 
-☐ Cost check ho gaya, screenshot le liya.
-
----
-
-## Step 13 — Daniyal ko report bhejo (kaam khatam)
-
-Ye sab bhej do, phir tumhara kaam complete hai:
-
-- ☐ Region jo choose ki thi
-- ☐ Storage account ka poora naam
-- ☐ Function App ka URL
-- ☐ Azure Static Web App ka URL
-- ☐ Test invoice ka invoiceId aur download hua PDF
-- ☐ Budget wala screenshot
-- ☐ Application Insights / Live Metrics wala screenshot
-- ☐ Cost analysis wala screenshot
-
-⚠️ **Ye bilkul mat bhejna:** connection string, publish profile,
-deployment token, apna password. Ye secret hain.
+☐ Activity is visible in Live Metrics.
+☐ Screenshot taken (to show in the defence).
 
 ---
 
-## Aam ghaltiyan (error aaye to pehle ye dekho)
+## Step 12 — Check the cost
 
-| Masla | Wajah / hal |
-|-------|-------------|
-| Storage ya Function App ka naam "taken" hai | Naam duniya bhar mein unique hota hai. Number badal do, aur Daniyal ko naya naam batao. |
-| Website se submit par CORS error | Step 9 dobara check karo — website ka exact URL CORS list mein hona chahiye, Save dabana mat bhoolo. |
-| Status `failed` aa raha hai | Table `InvoiceJobs` mein us invoice ki `error` column parho. Aksar wajah: container/queue/table ka naam ghalat, ya settings save nahi hui (Step 6). |
-| Status `queued` par atka hai | Function App restart karo (Overview → Restart). Phir bhi na ho to queue ka naam check karo: `invoice-requests` hi hona chahiye. |
-| GitHub Actions red ho gaya | Error kholo. Aksar wajah: secret ka naam ghalat likha hai (`AZURE_FUNCTIONAPP_PUBLISH_PROFILE` bilkul yehi hona chahiye) ya publish profile purana hai — naya download kar ke secret update karo. |
-| Pehli request bohat slow hai | Ye normal hai, isay cold start kehte hain. Defence se pehle ek test invoice bhej kar garam kar lena. |
-| PDF download link kaam nahi karta | Link sirf 15 minute chalta hai. Status wala URL dobara kholo, naya link mil jayega. |
-| Region mein service available nahi | Dusri region (`UAE North`) try karo, lekin phir **saare** resources usi region mein banao aur Daniyal ko batao. |
+1. Open **Cost Management** → **Cost analysis**.
+2. See the cost till now — it should be less than $1.
+3. Take a screenshot.
+
+☐ Cost checked, screenshot taken.
+
+---
+
+## Step 13 — Send the report to Daniyal (work complete)
+
+Send all of this, then your work is complete:
+
+- ☐ The region you selected
+- ☐ Full storage account name
+- ☐ Function App URL
+- ☐ Azure Static Web App URL
+- ☐ Test invoice invoiceId and the downloaded PDF
+- ☐ Budget screenshot
+- ☐ Application Insights / Live Metrics screenshot
+- ☐ Cost analysis screenshot
+
+⚠️ **Never send these:** connection string, publish profile, deployment
+token, your password. These are secrets.
+
+---
+
+## Common problems (check this first if you get an error)
+
+| Problem | Reason / Solution |
+|---------|-------------------|
+| Storage or Function App name is "taken" | The name must be unique in the whole world. Change the numbers and tell Daniyal the new name. |
+| CORS error when submitting from the website | Check Step 9 again. The exact website URL must be in the CORS list. Do not forget to click Save. |
+| Status is `failed` | Read the `error` column of that invoice in Table `InvoiceJobs`. Common reason: wrong container/queue/table name, or settings not saved (Step 6). |
+| Status is stuck at `queued` | Restart the Function App (Overview → Restart). If still stuck, check the queue name — it must be `invoice-requests`. |
+| GitHub Actions is red | Open the error. Common reason: secret name is wrong (it must be exactly `AZURE_FUNCTIONAPP_PUBLISH_PROFILE`) or the publish profile is old — download a new one and update the secret. |
+| First request is very slow | This is normal. It is called a cold start. Before the defence, send one test invoice to warm it up. |
+| PDF download link does not work | The link works for only 15 minutes. Open the status URL again to get a new link. |
+| Service is not available in the region | Try the other region (`UAE North`), but then create **all** resources in that same region and tell Daniyal. |
 
 ---
 
 ## Appendix A — `.github/workflows/deploy-functions.yml`
 
-GitHub mein ye file bana kar ye poora text paste kar do:
+Create this file in GitHub and paste this full text:
 
 ```yaml
 name: Deploy functions to Azure Functions
@@ -407,12 +415,12 @@ jobs:
           enable-oryx-build: true
 ```
 
-> Agar Function App ka naam `func-invoice-pdf` se alag rakha tha, to
-> upar `AZURE_FUNCTIONAPP_NAME` mein wahi naya naam likho.
+> If your Function App name is not `func-invoice-pdf`, write your new
+> name in `AZURE_FUNCTIONAPP_NAME` above.
 
 ## Appendix B — `.github/workflows/deploy-frontend.yml`
 
-Sirf tab banana hai jab Azure ne Step 10b mein khud workflow na banaya ho:
+Create this only if Azure did not create the workflow itself in Step 10b:
 
 ```yaml
 name: Deploy frontend to Azure Static Web Apps
