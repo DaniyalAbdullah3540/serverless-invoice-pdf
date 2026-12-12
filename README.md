@@ -19,9 +19,6 @@ short-lived download link.
 **[Architecture](docs/architecture.md)** ·
 **[API Reference](docs/api-and-data.md)**
 
-Cloud Computing Semester Project · BSCS-7E / 7F / 7H / 7J ·
-Category 3 — Event-Driven & Serverless Processing System
-
 </div>
 
 ---
