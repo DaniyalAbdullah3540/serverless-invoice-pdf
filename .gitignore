@@ -1,0 +1,36 @@
+# Dependencies / build output
+node_modules/
+dist/
+build/
+.vite/
+
+# Environment + secrets — never commit real values
+.env
+.env.*
+!.env.example
+local.settings.json
+*.publishsettings
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Azure local emulator + Functions tooling
+azurite-data/
+__azurite_db*__.json
+__blobstorage__/
+__queuestorage__/
+.azure/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*

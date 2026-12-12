@@ -1,0 +1,5 @@
+azure-functions>=1.18.0
+azure-storage-blob>=12.20.0
+azure-storage-queue>=12.10.0
+azure-data-tables>=12.7.0
+fpdf2>=2.8.0
